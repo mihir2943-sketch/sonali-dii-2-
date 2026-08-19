@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sonali Didi 🎂</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(
+        135deg,
+        #ff9a9e,
+        #fad0c4,
+        #fbc2eb,
+        #a6c1ee
+      );
+      background-size: 400% 400%;
+      animation: bgMove 10s infinite alternate;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      overflow: hidden;
+    }
+
+    @keyframes bgMove {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 100% 50%;
+      }
+    }
+
+    .card {
+      background: white;
+      padding: 35px;
+      border-radius: 30px;
+      text-align: center;
+
+      width: 90%;
+      max-width: 520px;
+
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+
+      position: relative;
+      z-index: 5;
+    }
+
+    .birthday {
+      font-size: 45px;
+      margin-bottom: 5px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin: 10px 0;
+      font-size: 30px;
+    }
+
+    h2 {
+      color: #ff758f;
+      margin-top: 5px;
+      margin-bottom: 25px;
+      font-size: 22px;
+    }
+
+    .kitties {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .question {
+      font-size: 23px;
+      color: #444;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 160px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 15px 32px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    #aaj {
+      background: #ff4d6d;
+      color: white;
+
+      position: absolute;
+
+      left: 50%;
+      top: 55%;
+
+      transform: translateX(-50%);
+
+      z-index: 1;
+    }
+
+    #baadMe {
+      background: #555;
+      color: white;
+
+      position: absolute;
+
+      left: 10%;
+      top: 15%;
+
+      z-index: 2;
+    }
+
+    .float {
+      position: absolute;
+      font-size: 25px;
+
+      animation: floatUp 6s linear forwards;
+
+      opacity: 0.9;
+
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-110vh) scale(1.5) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    .party {
+      font-size: 24px;
+      line-height: 1.6;
+    }
+
+    .cake {
+      font-size: 70px;
+      animation: cakeBounce 1s infinite alternate;
+    }
+
+    @keyframes cakeBounce {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.15);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="birthday">🎂🎈🎁</div>
+
+    <div class="kitties">
+      😺🎀😺🎀😺
+    </div>
+
+    <h1>Happy Birthday<br>Sonali Didi! 💖</h1>
+
+    <h2>🥳🎉 Many Many Happy Returns! 🎉🥳</h2>
+
+    <div class="question">
+      Party kab hai? 👀🍕
+    </div>
+
+    <div class="buttons">
+
+      <button id="aaj">
+        Aaj 😎🎉
+      </button>
+
+      <button id="baadMe">
+        Baad me 🙃
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Optional sound effects -->
+  <audio id="popSound" src="pop.mp3" preload="auto"></audio>
+  <audio id="yaySound" src="yay.mp3" preload="auto"></audio>
+
+
+  <script>
+
+    const baadMeBtn = document.getElementById("baadMe");
+    const aajBtn = document.getElementById("aaj");
+
+    const popSound = document.getElementById("popSound");
+    const yaySound = document.getElementById("yaySound");
+
+    const buttonsBox = document.querySelector(".buttons");
+
+
+    // Make "Baad me" run away
+    function moveBaadMe() {
+
+      popSound.currentTime = 0;
+      popSound.play().catch(() => {});
+
+      const boxRect = buttonsBox.getBoundingClientRect();
+      const aajRect = aajBtn.getBoundingClientRect();
+
+      let x;
+      let y;
+      let safe;
+
+      do {
+
+        x = Math.random() *
+          (boxRect.width - baadMeBtn.offsetWidth);
+
+        y = Math.random() *
+          (boxRect.height - baadMeBtn.offsetHeight);
+
+        const futureX = boxRect.left + x;
+        const futureY = boxRect.top + y;
+
+        safe =
+          Math.abs(futureX - aajRect.left) > 120 ||
+          Math.abs(futureY - aajRect.top) > 80;
+
+      } while (!safe);
+
+
+      baadMeBtn.style.left = x + "px";
+      baadMeBtn.style.top = y + "px";
+
+    }
+
+
+    // Desktop
+    baadMeBtn.addEventListener("mouseover", moveBaadMe);
+
+    // Mobile
+    baadMeBtn.addEventListener("touchstart", moveBaadMe);
+
+
+    // Aaj button
+    aajBtn.addEventListener("click", () => {
+
+      yaySound.currentTime = 0;
+      yaySound.play().catch(() => {});
+
+
+      document.body.innerHTML = `
+
+        <div style="
+          height:100vh;
+          width:100%;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          text-align:center;
+
+          background:
+            linear-gradient(
+              135deg,
+              #ff4d6d,
+              #ff758f,
+              #ffb3c6
+            );
+
+          color:white;
+          padding:20px;
+        ">
+
+          <div>
+
+            <div class="cake">
+              🎂
+            </div>
+
+            <div style="
+              font-size:32px;
+              font-weight:bold;
+              margin-top:15px;
+            ">
+              YAYYYYY! 🥳🎉
+            </div>
+
+            <div style="
+              font-size:25px;
+              margin-top:15px;
+            ">
+              Sonali Didi ki party Aaj hai! 😎🍕🍰
+            </div>
+
+            <div style="
+              font-size:20px;
+              margin-top:20px;
+            ">
+              No excuses allowed. 😤😂
+            </div>
+
+            <div style="
+              font-size:35px;
+              margin-top:20px;
+            ">
+              🎈🎁🎊💖🍕🍰🥳
+            </div>
+
+          </div>
+
+        </div>
+
+      `;
+
+    });
+
+
+    // Floating birthday emojis
+    setInterval(() => {
+
+      const el = document.createElement("div");
+
+      el.className = "float";
+
+      const emojis = [
+        "❤️",
+        "🎈",
+        "🎂",
+        "🎁",
+        "🥳",
+        "🎉",
+        "✨",
+        "😺",
+        "💖",
+        "🍕"
+      ];
+
+      el.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+      el.style.left =
+        Math.random() * 100 + "vw";
+
+      el.style.bottom = "-30px";
+
+      el.style.animationDuration =
+        (Math.random() * 3 + 4) + "s";
+
+      document.body.appendChild(el);
+
+
+      setTimeout(() => {
+        el.remove();
+      }, 7000);
+
+    }, 300);
+
+  </script>
+
+</body>
+</html>
